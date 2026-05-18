@@ -1,0 +1,6 @@
+@import url("reset.css") layer(reset);
+@import url("config.css") layer(config);
+@import url("main.css") layer(main);
+@import url("component.css") layer(component);
+
+@layer reset, config, main, component;

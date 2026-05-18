@@ -1,0 +1,163 @@
+/* ============================================================
+   LAYER: tokens
+   MD3 color tokens + design primitives
+   ============================================================ */
+
+@layer config {
+
+  /* ── Light mode (default) ── */
+  :root {
+    /* Primary */
+    --md-primary:              #6750A4;
+    --md-primary-dark:         #4F378B;
+    --md-on-primary:           #FFFFFF;
+    --md-primary-container:    #EADDFF;
+    --md-on-primary-container: #21005D;
+
+    /* Secondary */
+    --md-secondary:              #625B71;
+    --md-on-secondary:           #FFFFFF;
+    --md-secondary-container:    #E8DEF8;
+    --md-on-secondary-container: #1D192B;
+
+    /* Error */
+    --md-error:              #B3261E;
+    --md-on-error:           #FFFFFF;
+    --md-error-container:    #F9DEDC;
+    --md-on-error-container: #410E0B;
+
+    /* Success (custom — not in MD3 spec) */
+    --md-success:              #386A20;
+    --md-on-success:           #FFFFFF;
+    --md-success-container:    #C3EFAD;
+    --md-on-success-container: #0A2000;
+
+    /* Surface & background */
+    --md-background:    #FFFBFE;
+    --md-on-background: #1C1B1F;
+    --md-surface:       #FFFBFE;
+    --md-surface-1:     #F4EFF4;
+    --md-surface-2:     #ECE6F0;
+    --md-surface-3:     #E6DFF0;
+    --md-on-surface:    #1C1B1F;
+
+    /* Variant */
+    --md-surface-variant:    #E7E0EC;
+    --md-on-surface-variant: #49454F;
+
+    /* Outline */
+    --md-outline:         #79747E;
+    --md-outline-variant: #CAC4D0;
+
+    /* Elevation tones (MD3 uses primary tint) */
+    --md-shadow: rgba(0, 0, 0, 0.15);
+
+    /* ── Radius scale ── */
+    --radius-none:   0px;
+    --radius-xs:     4px;
+    --radius-sm:     8px;
+    --radius-md:     12px;
+    --radius-lg:     16px;
+    --radius-xl:     28px;
+    --radius-full:   9999px;
+
+    /* ── Spacing scale ── */
+    --space-2xs: 4px;
+    --space-xs:  8px;
+    --space-sm:  12px;
+    --space-md:  16px;
+    --space-lg:  24px;
+    --space-xl:  32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+
+    /* ── Typography ── */
+    --font-sans:  'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-mono:  ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
+
+    --font-size-2xs: 0.625rem;   /* 10px */
+    --font-size-xs:  0.6875rem;  /* 11px */
+    --font-size-sm:  0.8125rem;  /* 13px */
+    --font-size-base:0.9375rem;  /* 15px */
+    --font-size-md:  1rem;       /* 16px */
+    --font-size-lg:  1.125rem;   /* 18px */
+    --font-size-xl:  1.25rem;    /* 20px */
+    --font-size-2xl: 1.5rem;     /* 24px */
+
+    --font-weight-regular:  400;
+    --font-weight-medium:   500;
+    --font-weight-semibold: 600;
+
+    /* ── Motion ── */
+    --duration-fast:   150ms;
+    --duration-normal: 250ms;
+    --duration-slow:   400ms;
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+    --ease-decel:    cubic-bezier(0, 0, 0, 1);
+    --ease-accel:    cubic-bezier(0.3, 0, 1, 1);
+
+    /* ── Layout ── */
+    --max-width-sm:  640px;
+    --max-width-md:  768px;
+    --max-width-lg:  1024px;
+    --max-width-xl:  1280px;
+    --max-width-2xl: 1536px;
+
+    /* ── Z-index ── */
+    --z-base:    0;
+    --z-raised:  10;
+    --z-overlay: 100;
+    --z-modal:   1000;
+    --z-toast:   2000;
+  }
+
+  /* ── Dark mode ── */
+  @media (prefers-color-scheme: dark) {
+    :root {
+      /* Primary */
+      --md-primary:              #D0BCFF;
+      --md-primary-dark:         #B39DDB;
+      --md-on-primary:           #381E72;
+      --md-primary-container:    #4F378B;
+      --md-on-primary-container: #EADDFF;
+
+      /* Secondary */
+      --md-secondary:              #CCC2DC;
+      --md-on-secondary:           #332D41;
+      --md-secondary-container:    #4A4458;
+      --md-on-secondary-container: #E8DEF8;
+
+      /* Error */
+      --md-error:              #F2B8B5;
+      --md-on-error:           #601410;
+      --md-error-container:    #8C1D18;
+      --md-on-error-container: #F9DEDC;
+
+      /* Success */
+      --md-success:              #9BDB7D;
+      --md-on-success:           #1B5204;
+      --md-success-container:    #2A7910;
+      --md-on-success-container: #C3EFAD;
+
+      /* Surface & background */
+      --md-background:    #1C1B1F;
+      --md-on-background: #E6E1E5;
+      --md-surface:       #1C1B1F;
+      --md-surface-1:     #25232A;
+      --md-surface-2:     #2B2930;
+      --md-surface-3:     #302D38;
+      --md-on-surface:    #E6E1E5;
+
+      /* Variant */
+      --md-surface-variant:    #49454F;
+      --md-on-surface-variant: #CAC4D0;
+
+      /* Outline */
+      --md-outline:         #938F99;
+      --md-outline-variant: #49454F;
+
+      --md-shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+}
