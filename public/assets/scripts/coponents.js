@@ -18,7 +18,6 @@
  * @property {boolean} isNew - Indicates if product is new
  */
 
-
 /**
  * Creates one product card as an HTML string.
  *
@@ -32,86 +31,82 @@
  * @returns {string} Template string for one product card
  */
 
- function ProductComponent(props) {
-   const {
-     id,
-     title,
-     description,
-     category,
-     brand,
-     model,
-     price,
-     discount,
-     rating,
-     tags,
-     thumbnail,
-     images,
-     withGifts,
-     isNew,
-   } = props;
+function ProductComponent(props) {
+    const {
+        id,
+        title,
+        description,
+        category,
+        brand,
+        model,
+        price,
+        discount,
+        rating,
+        tags,
+        thumbnail,
+        images,
+        withGifts,
+        isNew,
+    } = props;
 
-   /* ── Derived values ── */
+    /* ── Derived values ── */
 
-   const hasDiscount = Number(discount) > 0;
-   const safeBrand   = (brand  || "").trim() || "Unbranded";
-   const safeModel   = (model  || "").trim();
-   const safeRating  = Number(rating  || 0).toFixed(1);
-   const safePrice   = Number(price   || 0);
-   const safeImages  = Array.isArray(images) ? images : [];
-   const safeTags    = Array.isArray(tags)   ? tags   : [];
+    const hasDiscount = Number(discount) > 0;
+    const safeBrand = (brand || "").trim() || "Unbranded";
+    const safeModel = (model || "").trim();
+    const safeRating = Number(rating || 0).toFixed(1);
+    const safePrice = Number(price || 0);
+    const safeImages = Array.isArray(images) ? images : [];
+    const safeTags = Array.isArray(tags) ? tags : [];
 
-   const discountedPrice = hasDiscount
-     ? (safePrice - (safePrice * Number(discount)) / 100).toFixed(2)
-     : null;
+    const discountedPrice = hasDiscount
+        ? (safePrice - (safePrice * Number(discount)) / 100).toFixed(2)
+        : null;
 
-   /* ── Badges ── */
+    /* ── Badges ── */
 
-   const badgesHtml = [
-     isNew
-       ? `<span class="badge badge-new">New</span>`
-       : "",
-     withGifts
-       ? `<span class="badge badge-gift">With Gifts</span>`
-       : "",
-     hasDiscount
-       ? `<span class="badge badge-discount">-${Number(discount).toFixed(0)}%</span>`
-       : "",
-   ]
-     .filter(Boolean)
-     .join("");
+    const badgesHtml = [
+        isNew ? `<span class="badge badge-new">New</span>` : "",
+        withGifts ? `<span class="badge badge-gift">With Gifts</span>` : "",
+        hasDiscount
+            ? `<span class="badge badge-discount">-${Number(discount).toFixed(0)}%</span>`
+            : "",
+    ]
+        .filter(Boolean)
+        .join("");
 
-   /* ── Gallery thumbs ── */
+    /* ── Gallery thumbs ── */
 
-   const galleryHtml = safeImages
-     .map(
-       (src) =>
-         `<button class="gallery-thumb" type="button">
+    const galleryHtml = safeImages
+        .map(
+            (src) =>
+                `<button class="gallery-thumb" type="button">
            <img src="${src}" alt="${title}" />
-         </button>`
-     )
-     .join("");
+         </button>`,
+        )
+        .join("");
 
-   /* ── Tags ── */
+    /* ── Tags ── */
 
-   const tagsHtml = safeTags
-     .map((tag) => `<span class="tag">${tag}</span>`)
-     .join("");
+    const tagsHtml = safeTags
+        .map((tag) => `<span class="tag">${tag}</span>`)
+        .join("");
 
-   /* ── Pricing ── */
+    /* ── Pricing ── */
 
-   const pricingHtml = hasDiscount
-     ? `<div class="price-block">
+    const pricingHtml = hasDiscount
+        ? `<div class="price-block">
          <span class="price-original">$${safePrice.toFixed(2)}</span>
          <span class="price-current">$${discountedPrice}</span>
          <span class="price-discount">Save ${Number(discount).toFixed(0)}%</span>
        </div>`
-     : `<div class="price-block">
+        : `<div class="price-block">
          <span class="price-current">$${safePrice.toFixed(2)}</span>
        </div>`;
 
-   /* ── Template ── */
+    /* ── Template ── */
 
-   return /* html */ `
+    return /* html */ `
      <article
        class="component product-card"
        data-id="${id}"
@@ -132,9 +127,11 @@
                <img src="${thumbnail}" alt="${title}" />
              </div>
 
-             ${galleryHtml
-               ? `<div class="product-gallery">${galleryHtml}</div>`
-               : ""}
+             ${
+                 galleryHtml
+                     ? `<div class="product-gallery">${galleryHtml}</div>`
+                     : ""
+             }
 
            </div>
          </header>
@@ -147,9 +144,11 @@
              <div class="product-meta">
                <span class="product-category">${category}</span>
                <span class="product-brand">${safeBrand}</span>
-               ${safeModel
-                 ? `<span class="product-model">${safeModel}</span>`
-                 : ""}
+               ${
+                   safeModel
+                       ? `<span class="product-model">${safeModel}</span>`
+                       : ""
+               }
              </div>
 
              <!-- Title -->
@@ -167,9 +166,7 @@
              </div>
 
              <!-- Tags -->
-             ${tagsHtml
-               ? `<div class="product-tags">${tagsHtml}</div>`
-               : ""}
+             ${tagsHtml ? `<div class="product-tags">${tagsHtml}</div>` : ""}
 
              <!-- Pricing -->
              <div class="product-pricing">
@@ -188,7 +185,7 @@
        </div>
      </article>
    `;
- }
+}
 
 /**
  * Creates an HTML tag as a string.
@@ -211,36 +208,36 @@
  * // → <img  src="photo.jpg" alt="A photo" />
  */
 function createHtmlTag(
-  tag,
-  classes = [],
-  attributes = [],
-  slot = "",
-  isContainer = true,
+    tag,
+    classes = [],
+    attributes = [],
+    slot = "",
+    isContainer = true,
 ) {
-  // We'll collect all the attributes (class, id, etc.) into this array,
-  // then join them into a single string later.
-  const htmlAttributes = [];
+    // We'll collect all the attributes (class, id, etc.) into this array,
+    // then join them into a single string later.
+    const htmlAttributes = [];
 
-  // Only add the class attribute if at least one class name was provided.
-  // classes.join(" ") turns ["btn", "primary"] into "btn primary".
-  if (classes.length) htmlAttributes.push(`class="${classes.join(" ")}"`);
+    // Only add the class attribute if at least one class name was provided.
+    // classes.join(" ") turns ["btn", "primary"] into "btn primary".
+    if (classes.length) htmlAttributes.push(`class="${classes.join(" ")}"`);
 
-  // If extra attributes were passed in, convert each [name, value] pair
-  // into the format: name="value", then add them to htmlAttributes.
-  if (attributes.length) {
-    const attr = attributes
-      .map(([name, value]) => `${name}="${value}"`) // e.g. ["id", "box"] → id="box"
-      .join(" "); // merge all into one string
-    htmlAttributes.push(attr);
-  }
+    // If extra attributes were passed in, convert each [name, value] pair
+    // into the format: name="value", then add them to htmlAttributes.
+    if (attributes.length) {
+        const attr = attributes
+            .map(([name, value]) => `${name}="${value}"`) // e.g. ["id", "box"] → id="box"
+            .join(" "); // merge all into one string
+        htmlAttributes.push(attr);
+    }
 
-  // Self-closing tags like <img /> or <br /> don't wrap any content,
-  // so we return early with a self-closing format.
-  if (!isContainer) {
-    return `<${tag} ${htmlAttributes.join(" ")} />`;
-  }
+    // Self-closing tags like <img /> or <br /> don't wrap any content,
+    // so we return early with a self-closing format.
+    if (!isContainer) {
+        return `<${tag} ${htmlAttributes.join(" ")} />`;
+    }
 
-  // For container tags like <div> or <p>, wrap the slot content
-  // between the opening and closing tag.
-  return `<${tag} ${htmlAttributes.join(" ")}>${slot}</${tag}>`;
+    // For container tags like <div> or <p>, wrap the slot content
+    // between the opening and closing tag.
+    return `<${tag} ${htmlAttributes.join(" ")}>${slot}</${tag}>`;
 }
